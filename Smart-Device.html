@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+   <link rel="icon" type="image/png" href="./favicon.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Device Usage Application Form - Aii Language Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0d567e;
+      --primary-hover: #0a4464;
+      --primary-light: #1672a4;
+      --accent: #0f7ea8;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --input-border: #cbd5e1;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO HEADER (Matching Reference Image) ===== */
+    .hero-header {
+      position: relative;
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 28px 24px 48px;
+      overflow: hidden;
+    }
+
+    /* Subtle Diagonal Stripes on the Right Side */
+    .hero-header::before,
+    .hero-header::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      bottom: -60px;
+      width: 58px;
+      background: rgba(255, 255, 255, 0.08);
+      transform: skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .hero-header::before {
+      right: 110px;
+    }
+
+    .hero-header::after {
+      right: 22px;
+      width: 34px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .brand-badge {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      padding: 8px 16px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .office-label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-center {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+      animation: fadeDown 0.65s ease-out both;
+    }
+
+    .hero-center h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .hero-center p {
+      margin: 0 0 24px 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Ambient light button container */
+.home-btn-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 8px;
+  padding: 2px;
+  overflow: hidden;
+}
+
+/* Rotating ambient light stroke gradient */
+.home-btn-wrap::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent 0 300deg, #00f2fe 340deg, #4facfe 360deg);
+  animation: rotateLight 3s linear infinite;
+}
+
+@keyframes rotateLight {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Home button */
+.home-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: #0a5078;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: .9rem;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.home-btn:hover {
+  background: #ffffff;
+  color: #0a5078;
+}
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1160px;
+      margin: 32px auto 56px;
+      padding: 0 20px;
+    }
+
+    /* Step Indicators (Matching Reference Image) */
+    .steps-bar {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      animation: fadeUp 0.5s ease-out both;
+    }
+
+    .step-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .step-item.active {
+      color: var(--text);
+    }
+
+    .step-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .step-item.active .step-circle {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Grid Layout */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Clean White Cards */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      animation: fadeUp 0.6s ease-out both;
+    }
+
+    .review-panel {
+      position: sticky;
+      top: 24px;
+      animation-delay: 0.1s;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 18px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .section-title:not(:first-child) {
+      margin-top: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 13px;
+      background: #ffffff;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:hover, textarea:hover {
+      border-color: #94a3b8;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 86, 126, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    /* Session Cards */
+    .session-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      animation: slideIn 0.3s ease both;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    .session-card.removing {
+      opacity: 0;
+      transform: translateX(20px) scale(0.97);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .session-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .session-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .session-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Device Type Multi-Choice Chips */
+    .device-group {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .device-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .device-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--input-border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .device-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .device-chip input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .device-chip:has(input:checked) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(13, 86, 126, 0.25);
+    }
+
+    /* Buttons */
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      padding: 11px 16px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-add {
+      background: #f0f9ff;
+      color: var(--primary);
+      border: 1.5px dashed #7dd3fc;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .btn-add:hover {
+      background: #e0f2fe;
+      border-color: var(--primary);
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: var(--danger);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .btn-remove:hover {
+      background: #fee2e2;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+      padding: 14px;
+      font-size: 0.98rem;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(13, 86, 126, 0.22);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Review Panel */
+    .live-pill {
+      margin-left: auto;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #059669;
+      background: #d1fae5;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 4px;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.92rem;
+    }
+
+    .review-label { color: var(--muted); font-weight: 500; }
+    .review-value {
+      font-weight: 700;
+      text-align: right;
+      max-width: 65%;
+      word-break: break-word;
+      color: var(--text);
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+
+    .flash { animation: valueFlash 0.45s ease; }
+    @keyframes valueFlash {
+      0% { background-color: rgba(13, 86, 126, 0.14); }
+      100% { background-color: transparent; }
+    }
+
+    .review-block {
+      margin-top: 14px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .review-block h4 {
+      margin: 0 0 8px 0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .review-session-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .review-session-list li {
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .rev-device-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+
+    .status-success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status-error {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-topbar">
+        <div class="brand-badge">Aii LANGUAGE CENTER</div>
+        <div class="office-label">Office of the Academic Secretary</div>
+      </div>
+      <div class="hero-center">
+        <h1>Smart Device Usage Request Form</h1>
+        <p>Complete your schedule below and review it live before submitting.</p>
+      
+          <div class="home-btn-wrap">
+  <a href="/academic-e-form/" class="home-btn"><i class="fa-solid fa-house"></i>Back Home</a>
+</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STEP INDICATORS -->
+
+    <div class="grid-layout">
+      <!-- LEFT SIDE: FORM -->
+      <form id="usageForm" class="card">
+        <div class="section-title">Your details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="teacherId">Teacher ID *</label>
+            <input type="text" id="teacherId" placeholder="e.g., T-0124" required />
+          </div>
+          <div class="form-group">
+            <label for="teacherName">Teacher Name *</label>
+            <input type="text" id="teacherName" placeholder="e.g., Sokha Chan" required />
+          </div>
+          <div class="form-group">
+            <label for="usageDate">Date of Using *</label>
+            <input type="date" id="usageDate" required />
+          </div>
+        </div>
+
+        <div class="section-title">Usage Schedule (Multiple Allowed)</div>
+        <div id="sessionsContainer"></div>
+        <button type="button" class="btn btn-add" onclick="addSession()">
+          + Add Another Level / Room / Time
+        </button>
+
+        <div class="section-title">Purpose &amp; Details</div>
+        <div class="form-group">
+          <label for="purpose">Purpose *</label>
+          <input type="text" id="purpose" placeholder="e.g., Interactive Quiz / Video Lesson" required />
+        </div>
+        <div class="form-group">
+          <label for="infoDetail">Information Detail (Separate Notes)</label>
+          <textarea id="infoDetail" placeholder="Specify number of devices needed, apps required, or any special instructions..."></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-submit">
+          <span class="spinner" id="btnSpinner"></span>
+          <span id="btnText">Confirm &amp; Submit Application</span>
+        </button>
+        <div style="text-align: center;" id="statusMessage" class="status-msg"></div>
+        <br>
+        <br>
+      <span><center><b>IT Technical Support</b></center></span>
+      </form>
+
+      <!-- RIGHT SIDE: LIVE REVIEW -->
+      <aside class="card review-panel">
+        <div class="section-title">
+          <span>Application Review</span>
+          <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+        </div>
+
+        <div class="review-item">
+          <span class="review-label">ID</span>
+          <span class="review-value" id="revId">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Teacher Name</span>
+          <span class="review-value" id="revName">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Date of Using</span>
+          <span class="review-value" id="revDate">—</span>
+        </div>
+
+        <div class="review-block">
+          <h4>Sessions</h4>
+          <ul class="review-session-list" id="revSessions">
+            <li>No sessions added yet.</li>
+          </ul>
+        </div>
+
+        <div class="review-block">
+          <h4>Purpose</h4>
+          <div id="revPurpose" style="font-size: 0.95rem; font-weight: 700;">—</div>
+        </div>
+
+        <div class="review-block">
+          <h4>Information Detail</h4>
+          <div id="revDetail" style="font-size: 0.9rem; white-space: pre-wrap; color: #334155;">—</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbykqpeJ5BgHGC7-K5dZpm2pfyW5YgvXF38tRUb7i5we0Q7QuS_4uzadwFre4LiH_72-/exec';
+
+  let sessionCount = 0;
+
+  function addSession() {
+    sessionCount++;
+    const container = document.getElementById('sessionsContainer');
+    const div = document.createElement('div');
+    div.className = 'session-card';
+    div.dataset.id = sessionCount;
+
+    div.innerHTML = `
+      <div class="session-header">
+        <span>Session #${container.children.length + 1}</span>
+        ${container.children.length > 0 ? `<button type="button" class="btn btn-remove" onclick="removeSession(this)">Remove</button>` : ''}
+      </div>
+      <div class="session-grid">
+        <div>
+          <label>Level *</label>
+          <input type="text" class="s-level" placeholder="e.g., Grade 10" required />
+        </div>
+        <div>
+          <label>Room *</label>
+          <input type="text" class="s-room" placeholder="e.g., B-204" required />
+        </div>
+        <div>
+          <label>Start Time *</label>
+          <input type="time" class="s-start" required />
+        </div>
+        <div>
+          <label>End Time *</label>
+          <input type="time" class="s-end" required />
+        </div>
+      </div>
+      <div class="device-group">
+        <label>Device Type (Select one or more) *</label>
+        <div class="device-chips">
+          <label class="device-chip"><input type="checkbox" class="s-device" value="Phone" /> Phone</label>
+          <label class="device-chip"><input type="checkbox" class="s-device" value="Tablet" /> Tablet</label>
+          <label class="device-chip"><input type="checkbox" class="s-device" value="Laptop" /> Laptop</label>
+          <label class="device-chip"><input type="checkbox" class="s-device" value="Desktop" /> Desktop</label>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+    updateReview();
+  }
+
+  function removeSession(btn) {
+    const card = btn.closest('.session-card');
+    card.classList.add('removing');
+    setTimeout(() => {
+      card.remove();
+      renumberSessions();
+      updateReview();
+    }, 250);
+  }
+
+  function renumberSessions() {
+    const cards = document.querySelectorAll('.session-card');
+    cards.forEach((card, idx) => {
+      const label = card.querySelector('.session-header span');
+      if (label) label.textContent = `Session #${idx + 1}`;
+    });
+  }
+
+  function getSessionsData() {
+    const cards = document.querySelectorAll('.session-card:not(.removing)');
+    return Array.from(cards).map(card => {
+      const devices = Array.from(card.querySelectorAll('.s-device:checked')).map(cb => cb.value);
+      return {
+        level: card.querySelector('.s-level').value.trim(),
+        room: card.querySelector('.s-room').value.trim(),
+        startTime: card.querySelector('.s-start').value,
+        endTime: card.querySelector('.s-end').value,
+        deviceTypes: devices
+      };
+    });
+  }
+
+  function setTextWithFlash(id, newValue) {
+    const el = document.getElementById(id);
+    const val = newValue || '—';
+    if (el.textContent !== val) {
+      el.textContent = val;
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    }
+  }
+
+  function updateReview() {
+    setTextWithFlash('revId', document.getElementById('teacherId').value.trim());
+    setTextWithFlash('revName', document.getElementById('teacherName').value.trim());
+    setTextWithFlash('revDate', document.getElementById('usageDate').value);
+    setTextWithFlash('revPurpose', document.getElementById('purpose').value.trim());
+    setTextWithFlash('revDetail', document.getElementById('infoDetail').value.trim());
+
+    const sessions = getSessionsData();
+    const list = document.getElementById('revSessions');
+    list.innerHTML = '';
+
+    if (sessions.length === 0) {
+      list.innerHTML = '<li>No sessions added.</li>';
+      return;
+    }
+
+    sessions.forEach((s, idx) => {
+      const li = document.createElement('li');
+      const level = s.level || '?';
+      const room = s.room || '?';
+      const start = s.startTime || '--:--';
+      const end = s.endTime || '--:--';
+      const devicesText = s.deviceTypes.length > 0 ? s.deviceTypes.join(', ') : 'No device selected';
+
+      li.innerHTML = `
+        <div><strong>#${idx + 1}:</strong> ${level} | Room ${room} | ${start} – ${end}</div>
+        <span class="rev-device-tag">${devicesText}</span>
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById('usageForm').addEventListener('input', updateReview);
+  document.getElementById('usageForm').addEventListener('change', updateReview);
+
+  // Initialize with 1 default session row
+  addSession();
+
+  // Handle Form Submission
+  document.getElementById('usageForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const spinner = document.getElementById('btnSpinner');
+    const btnText = document.getElementById('btnText');
+    const status = document.getElementById('statusMessage');
+
+    const sessions = getSessionsData();
+    const missingDeviceIndex = sessions.findIndex(s => s.deviceTypes.length === 0);
+    if (missingDeviceIndex !== -1) {
+      status.className = 'status-msg status-error';
+      status.textContent = `Please select at least one Device Type for Session #${missingDeviceIndex + 1}.`;
+      return;
+    }
+
+    const payload = {
+      id: document.getElementById('teacherId').value.trim(),
+      teacherName: document.getElementById('teacherName').value.trim(),
+      usageDate: document.getElementById('usageDate').value,
+      sessions: sessions,
+      purpose: document.getElementById('purpose').value.trim(),
+      infoDetail: document.getElementById('infoDetail').value.trim()
+    };
+
+    if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+      status.className = 'status-msg status-error';
+      status.textContent = 'Please configure SCRIPT_URL with your Google Apps Script Web App URL first.';
+      return;
+    }
+
+    btn.disabled = true;
+    spinner.style.display = 'inline-block';
+    btnText.textContent = 'Submitting...';
+    status.className = 'status-msg';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      status.className = 'status-msg status-success';
+      status.textContent = 'Application submitted successfully';
+      this.reset();
+      document.getElementById('sessionsContainer').innerHTML = '';
+      sessionCount = 0;
+      addSession();
+    } catch (err) {
+      status.className = 'status-msg status-error';
+      status.textContent = 'Submission failed. Please check your internet connection or script URL.';
+    } finally {
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      btnText.textContent = 'Confirm & Submit Application';
+    }
+  });
+</script>
+</body>
+</html>

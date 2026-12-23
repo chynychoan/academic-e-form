@@ -72,9 +72,9 @@ if (window.location.pathname.endsWith('/index.html')) {
         .hub-container::before {
             content: '';
             position: absolute;
-            top: -120px;
-            left: -80px;
-            right: -80px;
+            top: -140px;
+            left: -130px;
+            right: -130px;
             bottom: 0;
             border-radius: 50% 50% 0 0;
             z-index: 1;
@@ -89,8 +89,8 @@ if (window.location.pathname.endsWith('/index.html')) {
         /* Popup Sub-Buttons Base Styles & Interactive Anchor Tags */
         .sub-node {
             position: absolute;
-            width: 115px;
-            height: 115px;
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
             background: white;
             color: #0c567d;
@@ -100,7 +100,7 @@ if (window.location.pathname.endsWith('/index.html')) {
             justify-content: center;
             text-align: center;
             padding: 12px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             line-height: 1.2;
             cursor: pointer;
@@ -120,34 +120,44 @@ if (window.location.pathname.endsWith('/index.html')) {
             pointer-events: auto;
         }
 
-        /* Left Sub Node (Teaching Supply) */
+        /* 1. Far Left Sub Node (Teaching Supply) */
         .sub-node-1 {
-            --hover-transform: translate(-135px, -115px) scale(1.12);
+            --hover-transform: translate(-185px, -65px) scale(1.12);
         }
         .hub-container:hover .sub-node-1,
         .hub-container.active .sub-node-1 {
-            transform: translate(-135px, -115px) scale(1);
+            transform: translate(-185px, -65px) scale(1);
             transition-delay: 0.02s;
         }
 
-        /* Top Center Sub Node (Materials Reservation) */
+        /* 2. Upper Left Sub Node (Materials Reservation) */
         .sub-node-2 {
-            --hover-transform: translate(0px, -160px) scale(1.18);
+            --hover-transform: translate(-72px, -165px) scale(1.12);
         }
         .hub-container:hover .sub-node-2,
         .hub-container.active .sub-node-2 {
-            transform: translate(0px, -160px) scale(1.08);
-            transition-delay: 0.08s;
+            transform: translate(-72px, -165px) scale(1.04);
+            transition-delay: 0.07s;
         }
 
-        /* Right Sub Node (Stock Requisition) */
+        /* 3. Upper Right Sub Node (Stock Requisition) */
         .sub-node-3 {
-            --hover-transform: translate(135px, -115px) scale(1.12);
+            --hover-transform: translate(72px, -165px) scale(1.12);
         }
         .hub-container:hover .sub-node-3,
         .hub-container.active .sub-node-3 {
-            transform: translate(135px, -115px) scale(1);
-            transition-delay: 0.14s;
+            transform: translate(72px, -165px) scale(1.04);
+            transition-delay: 0.12s;
+        }
+
+        /* 4. Far Right Sub Node (Smart Device Form) */
+        .sub-node-4 {
+            --hover-transform: translate(185px, -65px) scale(1.12);
+        }
+        .hub-container:hover .sub-node-4,
+        .hub-container.active .sub-node-4 {
+            transform: translate(185px, -65px) scale(1);
+            transition-delay: 0.17s;
         }
 
         /* Pulse hint effect around main logo when idle */
@@ -203,7 +213,7 @@ if (window.location.pathname.endsWith('/index.html')) {
             
             <div class="hub-container group" id="hubContainer">
 
-                <!-- 1. Left Circle Link Button: Teaching Supply Form -->
+                <!-- 1. Far Left Circle Link Button: Teaching Supply Form -->
                 <a href="/academic-e-form/Teaching-Supply" 
                    class="sub-node sub-node-1 node-glow group/node"
                    title="Open Teaching Supply Form">
@@ -211,7 +221,7 @@ if (window.location.pathname.endsWith('/index.html')) {
                     <i class="fa-solid fa-arrow-right text-[10px] mt-1 opacity-60 group-hover/node:opacity-100 group-hover/node:translate-x-0.5 transition-all"></i>
                 </a>
 
-                <!-- 2. Middle Top Circle Link Button: Materials Reservation Form -->
+                <!-- 2. Upper Left Circle Link Button: Materials Reservation Form -->
                 <a href="/academic-e-form/Materials-Reservation" 
                    class="sub-node sub-node-2 node-glow group/node"
                    title="Open Materials Reservation Form">
@@ -219,11 +229,19 @@ if (window.location.pathname.endsWith('/index.html')) {
                     <i class="fa-solid fa-arrow-right text-[10px] mt-1 opacity-60 group-hover/node:opacity-100 group-hover/node:translate-x-0.5 transition-all"></i>
                 </a>
 
-                <!-- 3. Right Circle Link Button: Stock Requisition Form -->
+                <!-- 3. Upper Right Circle Link Button: Stock Requisition Form -->
                 <a href="/academic-e-form/Stock-Requisition" 
                    class="sub-node sub-node-3 node-glow group/node"
                    title="Open Stock Requisition Form">
                     <span class="leading-tight">Stock Requisition Form</span>
+                    <i class="fa-solid fa-arrow-right text-[10px] mt-1 opacity-60 group-hover/node:opacity-100 group-hover/node:translate-x-0.5 transition-all"></i>
+                </a>
+
+                <!-- 4. Far Right Circle Link Button: Smart Device Form -->
+                <a href="/academic-e-form/Smart-Device" 
+                   class="sub-node sub-node-4 node-glow group/node"
+                   title="Open Smart Device Form">
+                    <span class="leading-tight">Smart Device Form</span>
                     <i class="fa-solid fa-arrow-right text-[10px] mt-1 opacity-60 group-hover/node:opacity-100 group-hover/node:translate-x-0.5 transition-all"></i>
                 </a>
 
